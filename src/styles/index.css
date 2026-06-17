@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-100 text-gray-900 antialiased;
+  }
+}
+
+@layer components {
+  .citation-badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold
+           bg-blue-50 border border-blue-200 text-blue-800 cursor-default
+           hover:bg-blue-100 hover:border-blue-300 transition-all shadow-sm;
+  }
+
+  .domain-pill {
+    @apply px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer;
+  }
+  .domain-pill-active {
+    @apply bg-pharma-primary text-white shadow-sm;
+  }
+  .domain-pill-inactive {
+    @apply bg-white text-pharma-muted border border-gray-200
+           hover:border-pharma-primary hover:text-pharma-primary;
+  }
+
+  .msg-user {
+    @apply bg-gradient-to-br from-pharma-primary to-blue-700 text-white
+           rounded-2xl rounded-tr-sm px-4 py-3 max-w-[80%] ml-auto shadow-md;
+  }
+  .msg-assistant {
+    @apply bg-white border border-slate-100 shadow-sm rounded-2xl rounded-tl-sm
+           px-5 py-4 max-w-[87%];
+  }
+
+  .escalation-banner {
+    @apply mt-3 flex items-start gap-3 p-4 bg-amber-50 border border-amber-200
+           rounded-xl shadow-sm;
+  }
+
+  .context-card {
+    @apply bg-white border border-slate-100 rounded-xl p-3.5 shadow-sm
+           hover:shadow-md hover:border-slate-200 transition-all;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.2s ease-out; }
+.animate-slide-up { animation: slideUp 0.25s ease-out; }
+
+/* Slim scrollbars throughout */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Markdown prose */
+.prose p { margin-bottom: 0.5rem; }
+.prose ul, .prose ol { margin: 0.5rem 0; padding-left: 1.25rem; }
+.prose li { margin-bottom: 0.25rem; }
+.prose strong { color: #1e3a5f; font-weight: 600; }
+.prose h1, .prose h2, .prose h3 { color: #1e3a5f; }
+.prose code { font-size: 0.8em; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
